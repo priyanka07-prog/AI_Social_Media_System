@@ -1,0 +1,7 @@
+langchain
+langgraph
+faiss-cpu
+sentence-transformers
+openai
+numpy
+vectorstore
