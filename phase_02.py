@@ -1,10 +1,10 @@
 from langchain_core.tools import tool
-from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 from langgraph.graph import StateGraph
 from typing import TypedDict
 
-# LLM
-llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0.7)
+# LLM - Using Ollama for local inference
+llm = ChatOllama(model="llama3", temperature=0.7)
 
 # Bot personas
 bot_personas = {
@@ -14,8 +14,9 @@ bot_personas = {
 }
 
 # Mock search tool
-@tool
+@tool(description="Search for information about a query")
 def mock_searxng_search(query: str) -> str:
+    """Search for information about a query."""
     if "crypto" in query:
         return "Bitcoin hits all-time high"
     elif "AI" in query:
@@ -39,7 +40,7 @@ def decide_topic(state):
 
 # Node 2: Search
 def search(state):
-    result = mock_searxng_search.invoke(state["topic"])
+    result = mock_searxng_search(state["topic"])
     return {"search_result": result}
 
 # Node 3: Draft post
@@ -74,6 +75,6 @@ builder.add_edge("search", "draft")
 graph = builder.compile()
 
 # Run
-if __name__ == "__main__":
-    result = graph.invoke({"bot_id": "A"})
-    print(result["post_content"])
+def web_search(state):
+    result = mock_searxng_search.invoke(state["query"])
+    return {"search_result": result}

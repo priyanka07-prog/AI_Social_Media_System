@@ -1,6 +1,6 @@
-from langchain_openai import ChatOpenAI
+from langchain_community.chat_models import ChatOllama
 
-llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0.7)
+llm = ChatOllama(model="llama3", temperature=0.7)
 
 def generate_defense_reply(bot_persona, parent_post, comment_history, human_reply):
     
